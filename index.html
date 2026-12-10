@@ -617,20 +617,22 @@
     <script>
       /* ===== IMAGENS: salve na pasta img com estes nomes (jpg, png, jpeg ou webp) ===== */
 const IMG = {
-  proj: "img/video",
   aero: "img/aerodesign",
   orbi: "img/foguete",
   gse: "img/teonaer",
   robo: "img/robo",
   maxon: "img/maxon",
 };
-
+const EX_JPG = ["jpg", "png", "jpeg", "webp"];
+      
 // Grupo WebP: só estas chaves procuram .webp
-const WEBP = ["proj"];
+const WEBP = {
+  proj: "img/video"
+};
 const EX_WEBP = ["webp"];
 
 // Grupo JPG: todas as outras
-const EX_JPG = ["jpg", "png", "jpeg", "webp"];
+
 
 // Lista de extensões certa para cada caminho base
 function exDe(base) {
