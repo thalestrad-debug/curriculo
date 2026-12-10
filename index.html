@@ -617,6 +617,7 @@
     <script>
       /* ===== IMAGENS: salve na pasta img com estes nomes (jpg, png, jpeg ou webp) ===== */
 const IMG = {
+  proj: "img/video"
   aero: "img/aerodesign",
   orbi: "img/foguete",
   gse: "img/teonaer",
@@ -627,7 +628,7 @@ const EX_JPG = ["jpg", "png", "jpeg", "webp"];
       
 // Grupo WebP: só estas chaves procuram .webp
 const WEBP = {
-  proj: "img/video"
+  
 };
 const EX_WEBP = ["webp"];
 
@@ -859,7 +860,7 @@ function nx(im) {
           s[lang]
         )}</p></div></section>`;
       const shot = (k) =>
-        `<div class="shot" data-k="${k}"><div class="ph">${IMG[k]}.jpg</div><img data-b="${IMG[k]}" src="${IMG[k]}.jpg" alt="" onerror="nx(this)"></div>`;
+        `<div class="shot" data-k="${k}"><div class="ph">${IMG[k]}</div><img data-b="${IMG[k]}" src="${IMG[k]}.jpg" alt="" onerror="nx(this)"></div>`;
 
       let stmts = [],
         stages = [],
