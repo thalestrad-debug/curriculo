@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thales Trad Evangelista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --h: 210;
+        --ink: #f5f5f7;
+        --mute: #86868b;
+        --grad: linear-gradient(
+          90deg,
+          #ff9f0a,
+          #ff375f 45%,
+          #bf5af2 75%,
+          #5e5ce6
+        );
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: #000;
+        color: var(--ink);
+        font: 300 1.1rem/1.6 -apple-system, "SF Pro Display", "Inter", system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .g {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #glow {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            60vw 60vw at 85% 5%,
+            hsla(var(--h), 90%, 55%, 0.22),
+            transparent 60%
+          ),
+          radial-gradient(
+            55vw 55vw at 5% 95%,
+            hsla(calc(var(--h) + 70), 90%, 55%, 0.16),
+            transparent 60%
+          );
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: var(--grad);
+        z-index: 60;
+      }
+      .top {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 50;
+        display: flex;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 99px;
+        background: rgba(40, 40, 44, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .top button,
+      .pick button {
+        border: 0;
+        background: none;
+        padding: 3px;
+        border-radius: 99px;
+        cursor: pointer;
+        opacity: 0.55;
+        transition: opacity 0.3s, transform 0.3s;
+      }
+      .top button.on {
+        opacity: 1;
+        box-shadow: 0 0 0 2px #fff;
+      }
+      .top button:hover,
+      .pick button:hover {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+      .top svg {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: block;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #0a84ff;
+        outline-offset: 3px;
+      }
+      #pick {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        text-align: center;
+        padding: 2rem;
+      }
+      #pick h2 {
+        font-size: clamp(1.4rem, 2.5vw, 2remS);
+        animation: up 1s both;
+      }
+      .pick {
+        display: flex;
+        gap: 3rem;
+      }
+      .pick button {
+        opacity: 1;
+        animation: pop 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+      }
+      .pick button:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .pick svg {
+        width: min(34vw, 160px);
+        height: min(34vw, 160px);
+        border-radius: 50%;
+        display: block;
+        box-shadow: 0 20px 60px rgba(255, 255, 255, 0.12);
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+      }
+      .hero {
+        height: 180vh;
+      }
+      .sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 6vw;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+        max-width: 11ch;
+        will-change: transform, opacity;
+        animation: up 1.2s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .hero .sub {
+        margin-top: 1.4rem;
+        font-size: clamp(1.2rem, 3vw, 1.9rem);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .hero .meta {
+        color: var(--mute);
+        margin-top: 0.4rem;
+      }
+      .hint {
+        position: absolute;
+        bottom: 4vh;
+        color: var(--mute);
+        animation: bob 2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(10px);
+        }
+      }
+      .stmt {
+        height: 260vh;
+      }
+      .stmt .sticky p {
+        font-size: clamp(2rem, 6.5vw, 5.4rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+        max-width: 17ch;
+      }
+      .stmt .w {
+        opacity: 0.18;
+        display: inline-block;
+        margin-right: 0.22em;
+        will-change: opacity;
+      }
+      .chap {
+        position: relative;
+        padding: 8vh 6vw 14vh;
+      }
+      .big {
+        font-size: clamp(3rem, 10vw, 8rem);
+        margin-bottom: 6vh;
+        will-change: transform, opacity;
+        transform-origin: left center;
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 5vw;
+        align-items: start;
+      }
+      .stage {
+        position: sticky;
+        top: 14vh;
+        height: 72vh;
+      }
+      .frame {
+        position: absolute;
+        inset: 0;
+        border-radius: 30px;
+        overflow: hidden;
+        background: #1c1c1e;
+        will-change: transform;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.12);
+        transition: opacity 0.9s ease,
+          transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .shot.on {
+        opacity: 1;
+        transform: none;
+      }
+      .shot img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .ph {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+        color: var(--mute);
+        font-size: 0.9rem;
+        background: radial-gradient(circle at 30% 20%, #2c2c30, #161618);
+      }
+      .step {
+        min-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0.2;
+        transform: translateY(60px);
+        filter: blur(8px);
+        transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.8s;
+      }
+      .step.on {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .step .when {
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        font-size: 1rem;
+      }
+      .step h3 {
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        margin-bottom: 1rem;
+      }
+      .step p {
+        color: #c7c7cc;
+        font-size: 1.2rem;
+        max-width: 34ch;
+      }
+      .light {
+        background: #f5f5f7;
+        color: #1d1d1f;
+        position: relative;
+        z-index: 2;
+        padding: 14vh 6vw;
+        border-radius: 40px 40px 0 0;
+      }
+      .light .big {
+        color: #1d1d1f;
+      }
+      .nums {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 10vh;
+      }
+      .num b {
+        display: block;
+        font-size: clamp(4rem, 9vw, 7rem);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 1;
+      }
+      .num span {
+        color: #6e6e73;
+        font-size: 1.1rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.4rem;
+        perspective: 900px;
+      }
+      .q {
+        background: #fff;
+        border-radius: 26px;
+        padding: 1.8rem;
+        opacity: 0;
+        transform: translateY(50px) scale(0.96);
+        transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.3s;
+      }
+      .q.on {
+        opacity: 1;
+        transform: none;
+      }
+      .q:hover {
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+      }
+      .q small {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #bf5af2;
+      }
+      .q h3 {
+        font-size: 1.55rem;
+        margin-bottom: 0.6rem;
+        letter-spacing: -0.02em;
+      }
+      .q p {
+        color: #6e6e73;
+        font-size: 1rem;
+      }
+      .thanks {
+        margin-top: 8vh;
+        font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        max-width: 26ch;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .thanks.on {
+        opacity: 1;
+        transform: none;
+      }
+      .end {
+        background: #000;
+        position: relative;
+        z-index: 3;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 10vh 4vw;
+      }
+      .banner {
+        position: relative;
+        width: 100%;
+        min-height: clamp(380px, 46vw, 640px);
+        border-radius: 36px;
+        overflow: hidden;
+        background: #2b2320;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1.1rem;
+        padding: 0 6%;
+        will-change: transform, opacity;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+      }
+      .banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.65),
+          rgba(0, 0, 0, 0.25) 55%,
+          transparent
+        );
+      }
+      .me {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+      }
+      .banner > *:not(.me) {
+        position: relative;
+        z-index: 2;
+      }
+      .banner h2 {
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+      }
+      .banner a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.25rem;
+        padding: 0.8rem 1.8rem;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        transition: background 0.3s, transform 0.3s;
+      }
+      .banner a:hover {
+        background: rgba(255, 255, 255, 0.26);
+        transform: scale(1.05);
+      }
+      .banner p {
+        color: #d2d2d7;
+      }
+      @media (max-width: 800px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          top: 64px;
+          height: 34vh;
+          z-index: 5;
+        }
+        .frame {
+          border-radius: 20px;
+        }
+        .step {
+          min-height: 65vh;
+        }
+        .pick {
+          gap: 1.5rem;
+        }
+        .banner {
+          min-height: 0;
+          padding: 2.5rem 1.6rem calc(25vw + 1rem);
+          border-radius: 26px;
+        }
+        .banner::before {
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.35),
+            transparent 60%
+          );
+        }
+        .me {
+          inset: auto 0 0 0;
+          height: auto;
+          object-fit: initial;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .stmt .w,
+        .step,
+        .q,
+        .thanks {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="glow"></div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol
+          id="br"
+          viewBox="0 0 28 20"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <rect width="28" height="20" fill="#009b3a" />
+          <path d="M14 2.2 25.4 10 14 17.8 2.6 10Z" fill="#fedf00" />
+          <circle cx="14" cy="10" r="4.3" fill="#002776" />
+        </symbol>
+        <symbol
+          id="us"
+          viewBox="0 0 28 20"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <rect width="28" height="20" fill="#fff" />
+          <g fill="#b22234">
+            <rect width="28" height="1.54" />
+            <rect y="3.08" width="28" height="1.54" />
+            <rect y="6.15" width="28" height="1.54" />
+            <rect y="9.23" width="28" height="1.54" />
+            <rect y="12.31" width="28" height="1.54" />
+            <rect y="15.38" width="28" height="1.54" />
+            <rect y="18.46" width="28" height="1.54" />
+          </g>
+          <rect width="11.2" height="10.77" fill="#3c3b6e" />
+          <g fill="#fff">
+            <circle cx="2" cy="2" r=".45" />
+            <circle cx="4.5" cy="2" r=".45" />
+            <circle cx="7" cy="2" r=".45" />
+            <circle cx="9.3" cy="2" r=".45" />
+            <circle cx="3.2" cy="4.2" r=".45" />
+            <circle cx="5.7" cy="4.2" r=".45" />
+            <circle cx="8.2" cy="4.2" r=".45" />
+            <circle cx="2" cy="6.4" r=".45" />
+            <circle cx="4.5" cy="6.4" r=".45" />
+            <circle cx="7" cy="6.4" r=".45" />
+            <circle cx="9.3" cy="6.4" r=".45" />
+            <circle cx="3.2" cy="8.6" r=".45" />
+            <circle cx="5.7" cy="8.6" r=".45" />
+            <circle cx="8.2" cy="8.6" r=".45" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="pick">
+      <h2>Escolha o idioma<br /><span class="g">Choose your language</span></h2>
+      <div class="pick">
+        <button data-l="pt" aria-label="Português">
+          <svg><use href="#br" /></svg>
+        </button>
+        <button data-l="en" aria-label="English">
+          <svg><use href="#us" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="top" role="group" aria-label="Idioma / Language">
+      <button data-l="pt" aria-label="Português">
+        <svg><use href="#br" /></svg>
+      </button>
+      <button data-l="en" aria-label="English">
+        <svg><use href="#us" /></svg>
+      </button>
+    </div>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="sticky">
+          <h1 class="g" id="hname">Thales Trad Evangelista</h1>
+          <p class="sub" data-u="role"></p>
+          <p class="meta">CREA-MG nº 464458 &nbsp;|&nbsp; PUC Minas, 2026</p>
+          <div class="hint" data-u="hint"></div>
+        </div>
+      </section>
+      <div id="body"></div>
+      <section class="end">
+        <div class="banner" id="banner">
+          <img
+            class="me"
+            data-b="img/eu"
+            src="img/eu.jpg"
+            alt="Thales Trad Evangelista"
+            onerror="nx(this)"
+          />
+          <h2 class="g" data-u="talk"></h2>
+          <a href="mailto:thalestrad@gmail.com">thalestrad@gmail.com</a>
+          <a href="tel:+5531984523005">(31) 98452-3005</a>
+          <p>Belo Horizonte, MG</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* ===== IMAGENS: salve na pasta img com estes nomes (jpg, png, jpeg ou webp) ===== */
+      const IMG = {
+        proj: "img/corte",
+        aero: "img/aerodesign",
+        orbi: "img/foguete",
+        gse: "img/teonaer",
+        robo: "img/robo",
+        maxon: "img/maxon",
+      };
+      const EX = ["jpg", "png", "jpeg", "webp", "webm"];
+
+function nx(im) {
+  const i = +(im.dataset.i || 0) + 1;
+  if (i >= EX.length) {
+    im.remove();
+    return;
+  }
+  im.dataset.i = i;
+  const src = im.dataset.b + "." + EX[i];
+
+  if (EX[i] === "webm") {
+    const vid = document.createElement("video");
+    vid.src = src;
+    vid.className = im.className; // mantém o estilo CSS da imagem
+    vid.autoplay = true;
+    vid.loop = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.onerror = () => vid.remove();
+    im.replaceWith(vid);
+  } else {
+    im.src = src;
+  }
+}
+
+      const U = {
+        role: {
+          pt: "Engenheiro Aeronáutico e projetista",
+          en: "Aeronautical Engineer and designer",
+        },
+        hint: { pt: "Role para baixo ↓", en: "Scroll down ↓" },
+        talk: { pt: "Vamos conversar?", en: "Let's talk." },
+      };
+
+      const CH = [
+        {
+          t: { pt: "PUC Minas", en: "PUC Minas" },
+          s: {
+            pt: "Projetos durante a Universidade",
+            en: "Projects during University",
+          },
+          steps: [
+            {
+              i: "proj",
+              w: {
+                pt: "Bacharelado em Engenharia Aeronáutica, concluído em 2026",
+                en: "Bachelor of Science in Aeronautical Engineering, completed in 2026",
+              },
+              h: { pt: "A base", en: "The foundation" },
+              p: {
+                pt: "Me formei em Engenharia Aeronáutica na PUC Minas em 2026. A faculdade me deu a base. Estes são os projetos que me fizeram escolher o caminho.",
+                en: "I graduated in Aeronautical Engineering from PUC Minas in 2026. The degree gave me the foundation. These are the projects that made me choose my path.",
+              },
+            },
+            {
+              i: "aero",
+              w: {
+                pt: "Loadmaster Aerodesign, 2023 e 2024",
+                en: "Loadmaster Aerodesign, 2023 and 2024",
+              },
+              h: { pt: "Aerodesign", en: "Aerodesign" },
+              p: {
+                pt: "Em 2023 entrei na equipe regular como desenhista e projetista, aplicando CAD 3D e estruturas. Em 2024 passei a coordenar a equipe técnica, cuidando de cronogramas e da integração de sistemas. Foi ali que decidi ser projetista.",
+                en: "In 2023 I joined the regular team as a drafter and project engineer, applying 3D CAD and structures. In 2024 I became the technical team coordinator, managing schedules and systems integration. That is where I decided to become a designer.",
+              },
+            },
+            {
+              i: "orbi",
+              w: {
+                pt: "Orbi Engineering, set. 2024 a dez. 2025",
+                en: "Orbi Engineering, Sep 2024 to Dec 2025",
+              },
+              h: { pt: "Orbi e o foguete", en: "Orbi and the rocket" },
+              p: {
+                pt: "Na equipe de estruturas, desenvolvi e construí a estrutura de um foguete universitário para a competição LASC. Ver o projeto sair do modelo 3D e virar peça real me prendeu de vez à área.",
+                en: "On the structures team, I developed and built the structure of a university rocket for the LASC competition. Watching a design leave the 3D model and become a real part hooked me on the field for good.",
+              },
+            },
+          ],
+        },
+        {
+          t: { pt: "Na prática", en: "In practice" },
+          s: {
+            pt: "Da engenharia acadêmica para a indústria",
+            en: "From Academic Engineering to Industry",
+          },
+          steps: [
+            {
+              i: "gse",
+              w: {
+                pt: "Teonaer, ago. 2024 a out. 2025",
+                en: "Teonaer, Aug 2024 to Oct 2025",
+              },
+              h: { pt: "Aeronáutica de verdade", en: "The real thing" },
+              p: {
+                pt: "Como estagiário de Engenharia Aeronáutica, projetei e otimizei componentes de GSE, peças aeroportuárias e maquinário industrial no SolidWorks. Acompanhei também a fabricação e a usinagem, para garantir que os desenhos atendessem à produção.",
+                en: "As an Aeronautical Engineering intern, I designed and optimized GSE components, airport parts and industrial machinery in SolidWorks. I also followed manufacturing and machining to make sure the drawings met production needs.",
+              },
+            },
+            {
+              i: "robo",
+              w: {
+                pt: "Treffer Technology, desde out. 2025",
+                en: "Treffer Technology, since Oct 2025",
+              },
+              h: { pt: "Robôs e drones", en: "Robots and drones" },
+              p: {
+                pt: "Hoje sou projetista de robôs e drones. Faço a modelagem 3D de projetos mecânicos e estruturais para os setores de defesa, segurança e indústria.",
+                en: "Today I am a robot and drone designer. I model mechanical and structural designs in 3D for the defense, security and industrial sectors.",
+              },
+            },
+            {
+              i: "maxon",
+              w: { pt: "Robótica", en: "Robotics" },
+              h: { pt: "Motores Maxon", en: "Maxon motorS" },
+              p: {
+                pt: "Nos projetos de robótica, trabalho com os pequenos motores da Maxon. É trabalho de projeto real, com requisitos reais, exatamente onde eu queria estar.",
+                en: "In robotics projects, I work with small Maxon motors. It is real design work with real requirements, exactly where I wanted to be.",
+              },
+            },
+          ],
+        },
+      ];
+
+      const Q = {
+        t: { pt: "Qualificações.", en: "Qualifications." },
+        s: {
+          pt: "E tudo isso construído sobre uma base sólida.",
+          en: "And all of it built on a solid foundation.",
+        },
+        nums: [
+          { n: 9, l: { pt: "anos de inglês", en: "years of English" } },
+          {
+            n: 3,
+            l: {
+              pt: "cursos FIAT e PUC Minas",
+              en: "FIAT and PUC Minas courses",
+            },
+          },
+          {
+            n: 4,
+            l: {
+              pt: "ferramentas CAD: AutoCAD, CATIA, SolidWorks e NX",
+              en: "CAD tools: AutoCAD, CATIA, SolidWorks and NX",
+            },
+          },
+        ],
+        items: [
+          {
+            h: { pt: "Calibração de Motores", en: "Engine Calibration" },
+            w: {
+              pt: "FIAT e PUC Minas, extracurricular",
+              en: "FIAT and PUC Minas, extracurricular",
+            },
+            p: {
+              pt: "Estratégias de calibração para otimizar desempenho, emissões e eficiência, com desmontagem e montagem completa de um motor em laboratório.",
+              en: "Calibration strategies to optimize performance, emissions and efficiency, including full engine disassembly and reassembly in the lab.",
+            },
+          },
+          {
+            h: { pt: "Redes Veiculares", en: "Vehicle Networks" },
+            w: {
+              pt: "FIAT e PUC Minas, optativa",
+              en: "FIAT and PUC Minas, elective",
+            },
+            p: {
+              pt: "Protocolos CAN e LIN e integração de módulos eletrônicos em sistemas veiculares.",
+              en: "CAN and LIN protocols and integration of electronic modules into vehicle systems.",
+            },
+          },
+          {
+            h: { pt: "Dinâmica Veicular", en: "Vehicle Dynamics" },
+            w: { pt: "FIAT e PUC Minas", en: "FIAT and PUC Minas" },
+            p: {
+              pt: "Estabilidade, suspensão, frenagem e dirigibilidade, estudadas com simulações em software.",
+              en: "Stability, suspension, braking and handling, studied through software simulations.",
+            },
+          },
+          {
+            h: { pt: "Siemens NX 2306", en: "Siemens NX 2306" },
+            w: { pt: "Em andamento", en: "In progress" },
+            p: {
+              pt: "Curso prático para iniciantes, para aperfeiçoar meu conhecimento em projeto.",
+              en: "Hands-on beginner course to sharpen my design skills.",
+            },
+          },
+          {
+            h: { pt: "Inglês avançado", en: "Advanced English" },
+            w: {
+              pt: "Cultura Inglesa, 2008 a 2016",
+              en: "Cultura Inglesa, 2008 to 2016",
+            },
+            p: {
+              pt: "Mais o Yex International, em 2017 e 2018, que une inglês, liderança, trabalho em grupo e proatividade.",
+              en: "Plus Yex International in 2017 and 2018, which combines English, leadership, teamwork and proactivity.",
+            },
+          },
+          {
+            h: { pt: "Espanhol básico", en: "Basic Spanish" },
+            w: {
+              pt: "Colégio Santa Maria Minas, 2007 a 2019",
+              en: "Colégio Santa Maria Minas, 2007 to 2019",
+            },
+            p: {
+              pt: "Estudado ao longo de toda a minha formação escolar.",
+              en: "Studied throughout my school years.",
+            },
+          },
+        ],
+        thanks: {
+          pt: "A PUC Minas me ofereceu muita coisa boa. Em casa, meus pais me deram uma ótima base e a chance de treinar meu inglês desde cedo. Sou muito grato a eles.",
+          en: "PUC Minas offered me many great things. At home, my parents gave me a great foundation and the chance to train my English from an early age. I am very grateful to them.",
+        },
+      };
+
+      let lang = "pt";
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const words = (t) =>
+        t
+          .split(" ")
+          .map((w) => `<span class="w">${w}</span>`)
+          .join("");
+      const stmt = (s) =>
+        `<section class="stmt"><div class="sticky"><p>${words(
+          s[lang]
+        )}</p></div></section>`;
+      const shot = (k) =>
+        `<div class="shot" data-k="${k}"><div class="ph">${IMG[k]}.jpg</div><img data-b="${IMG[k]}" src="${IMG[k]}.jpg" alt="" onerror="nx(this)"></div>`;
+
+      let stmts = [],
+        stages = [],
+        bigs = [],
+        hero,
+        hname,
+        docH;
+      function render() {
+        let h = "";
+        CH.forEach((c) => {
+          h +=
+            stmt(c.s) +
+            `<section class="chap"><h2 class="big g">${
+              c.t[lang]
+            }</h2><div class="wrap"><div class="stage"><div class="frame">${c.steps
+              .map((s) => shot(s.i))
+              .join("")}</div></div><div>` +
+            c.steps
+              .map(
+                (s) =>
+                  `<article class="step" data-k="${s.i}"><div class="when g">${s.w[lang]}</div><h3>${s.h[lang]}</h3><p>${s.p[lang]}</p></article>`
+              )
+              .join("") +
+            `</div></div></section>`;
+        });
+        h +=
+          stmt(Q.s) +
+          `<section class="light"><h2 class="big g">${Q.t[lang]}</h2>
+  <div class="nums">${Q.nums
+    .map(
+      (n) =>
+        `<div class="num"><b class="g" data-n="${n.n}">0</b><span>${n.l[lang]}</span></div>`
+    )
+    .join("")}</div>
+  <div class="grid">${Q.items
+    .map(
+      (q, i) =>
+        `<div class="q" style="transition-delay:${(i % 3) * 0.12}s"><small>${
+          q.w[lang]
+        }</small><h3>${q.h[lang]}</h3><p>${q.p[lang]}</p></div>`
+    )
+    .join("")}</div>
+  <p class="thanks">${Q.thanks[lang]}</p></section>`;
+        $("#body").innerHTML = h;
+        $$("[data-u]").forEach((e) => (e.textContent = U[e.dataset.u][lang]));
+        $$(".top button").forEach((b) =>
+          b.classList.toggle("on", b.dataset.l === lang)
+        );
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+        stmts = $$(".stmt").map((s) => ({
+          el: s,
+          w: [...s.querySelectorAll(".w")],
+        }));
+        stages = $$(".frame");
+        bigs = $$(".big");
+        hero = $("#hero");
+        hname = $("#hname");
+        docH = document.documentElement.scrollHeight;
+        watch();
+        tick();
+      }
+      function count(el) {
+        const n = +el.dataset.n,
+          t0 = performance.now();
+        (function f(t) {
+          const p = clamp((t - t0) / 1500);
+          el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(f);
+        })(t0);
+      }
+      function watch() {
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              const el = e.target;
+              if (el.classList.contains("step")) {
+                if (!e.isIntersecting) return;
+                const w = el.closest(".wrap");
+                w.querySelectorAll(".step").forEach((s) =>
+                  s.classList.toggle("on", s === el)
+                );
+                w.querySelectorAll(".shot").forEach((f) =>
+                  f.classList.toggle("on", f.dataset.k === el.dataset.k)
+                );
+              } else if (e.isIntersecting) {
+                el.classList.add("on");
+                if (el.dataset.n) {
+                  count(el);
+                  io.unobserve(el);
+                }
+              }
+            }),
+          { rootMargin: "-40% 0px -40% 0px" }
+        );
+        $$(".step").forEach((s) => io.observe(s));
+        const io2 = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("on");
+                if (e.target.dataset.n) count(e.target);
+                io2.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.35 }
+        );
+        $$(".q,.thanks,[data-n]").forEach((s) => io2.observe(s));
+      }
+      function setLang(l) {
+        lang = l;
+        render();
+        $("#pick").style.display = "none";
+        document.body.style.overflow = "";
+      }
+      $$("[data-l]").forEach((b) => (b.onclick = () => setLang(b.dataset.l)));
+      document.body.style.overflow = "hidden";
+
+      function tick() {
+        const vh = innerHeight,
+          m = docH - vh,
+          p = m > 0 ? scrollY / m : 0;
+        $("#bar").style.width = p * 100 + "%";
+        document.documentElement.style.setProperty("--h", 210 + p * 220);
+        /* hero encolhe e some */
+        const hp = clamp(scrollY / (hero.offsetHeight - vh));
+        hname.style.transform = `scale(${1 - hp * 0.5}) translateY(${
+          -hp * 10
+        }vh)`;
+        hname.style.opacity = 1 - hp * 1.15;
+        /* frases acendem palavra por palavra */
+        stmts.forEach((s) => {
+          const r = s.el.getBoundingClientRect(),
+            pr = clamp(-r.top / (r.height - vh)),
+            n = s.w.length,
+            lit = pr * 1.25 * n;
+          s.w.forEach(
+            (w, i) => (w.style.opacity = 0.18 + 0.82 * clamp(lit - i))
+          );
+        });
+        /* moldura das fotos cresce ao entrar */
+        stages.forEach((f) => {
+          const r = f.parentElement.getBoundingClientRect(),
+            k = clamp((vh - r.top) / (vh * 0.7));
+          f.style.transform = `scale(${0.82 + 0.18 * k}) translateY(${
+            (1 - k) * 6
+          }vh)`;
+          f.style.borderRadius = 30 + (1 - k) * 30 + "px";
+        });
+        /* banner final entra crescendo */
+        const br = $("#banner").getBoundingClientRect(),
+          bk = clamp((vh - br.top) / (vh * 0.7));
+        $("#banner").style.transform = `scale(${0.86 + 0.14 * bk}) translateY(${
+          (1 - bk) * 8
+        }vh)`;
+        $("#banner").style.opacity = 0.3 + 0.7 * bk;
+        /* títulos grandes */
+        bigs.forEach((b) => {
+          const r = b.getBoundingClientRect(),
+            k = clamp((vh - r.top) / (vh * 0.55));
+          b.style.opacity = k;
+          b.style.transform = `translateX(${(1 - k) * -8}vw) scale(${
+            0.9 + 0.1 * k
+          })`;
+        });
+      }
+      let raf;
+      addEventListener(
+        "scroll",
+        () => {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(tick);
+        },
+        { passive: true }
+      );
+      addEventListener("resize", () => {
+        docH = document.documentElement.scrollHeight;
+        tick();
+      });
+      addEventListener("load", () => {
+        docH = document.documentElement.scrollHeight;
+        tick();
+      });
+      /* leve inclinação 3D nos cards */
+      document.addEventListener("pointermove", (e) => {
+        const q = e.target.closest && e.target.closest(".q");
+        $$(".q").forEach((c) => {
+          if (c !== q) c.style.transform = "";
+        });
+        if (!q || !q.classList.contains("on")) return;
+        const r = q.getBoundingClientRect(),
+          x = (e.clientX - r.left) / r.width - 0.5,
+          y = (e.clientY - r.top) / r.height - 0.5;
+        q.style.transform = `rotateY(${x * 8}deg) rotateX(${
+          -y * 8
+        }deg) translateY(-4px)`;
+      });
+      render();
+    </script>
+  </body>
+</html>
