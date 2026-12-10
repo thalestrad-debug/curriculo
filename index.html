@@ -616,40 +616,43 @@
 
     <script>
       /* ===== IMAGENS: salve na pasta img com estes nomes (jpg, png, jpeg ou webp) ===== */
-      const IMG = {
-        proj: "img/video",
-        aero: "img/aerodesign",
-        orbi: "img/foguete",
-        gse: "img/teonaer",
-        robo: "img/robo",
-        maxon: "img/maxon",
-      };
-      const EX = ["webp", "jpg", "png", "jpeg"];
+const IMG = {
+  proj: "img/video",
+  aero: "img/aerodesign",
+  orbi: "img/foguete",
+  gse: "img/teonaer",
+  robo: "img/robo",
+  maxon: "img/maxon",
+};
+
+// Grupo WebP: só estas chaves procuram .webp
+const WEBP = ["proj"];
+const EX_WEBP = ["webp"];
+
+// Grupo JPG: todas as outras
+const EX_JPG = ["jpg", "png", "jpeg", "webp"];
+
+// Lista de extensões certa para cada caminho base
+function exDe(base) {
+  const ehWebp = WEBP.some((k) => IMG[k] === base);
+  return ehWebp ? EX_WEBP : EX_JPG;
+}
+
+// Use isto onde a imagem é criada (primeira tentativa)
+function srcInicial(base) {
+  return base + "." + exDe(base)[0];
+}
 
 function nx(im) {
+  const lista = exDe(im.dataset.b);
   const i = +(im.dataset.i || 0) + 1;
-  if (i >= EX.length) {
+  if (i >= lista.length) {
     im.remove();
     return;
   }
   im.dataset.i = i;
-  const src = im.dataset.b + "." + EX[i];
-
-  if (EX[i] === "webm") {
-    const vid = document.createElement("video");
-    vid.src = src;
-    vid.className = im.className; // mantém o estilo CSS da imagem
-    vid.autoplay = true;
-    vid.loop = true;
-    vid.muted = true;
-    vid.playsInline = true;
-    vid.onerror = () => vid.remove();
-    im.replaceWith(vid);
-  } else {
-    im.src = src;
-  }
+  im.src = im.dataset.b + "." + lista[i];
 }
-
       const U = {
         role: {
           pt: "Engenheiro Aeronáutico e projetista",
