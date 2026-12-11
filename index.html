@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Thales Trad Evangelista</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -129,7 +130,7 @@
         padding: 2rem;
       }
       #pick h2 {
-        font-size: clamp(1.4rem, 2.5vw, 2remS);
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
         animation: up 1s both;
       }
       .pick {
@@ -233,39 +234,28 @@
         will-change: transform, opacity;
         transform-origin: left center;
       }
-      .wrap {
+      .steps {
+        display: grid;
+        gap: 14vh;
+      }
+      .step {
         display: grid;
         grid-template-columns: 1.15fr 1fr;
         gap: 5vw;
-        align-items: start;
-      }
-      .stage {
-        position: sticky;
-        top: 14vh;
-        height: 72vh;
+        align-items: center;
+        min-height: 80vh;
       }
       .frame {
-        position: absolute;
-        inset: 0;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
         border-radius: 30px;
         overflow: hidden;
         background: #1c1c1e;
         will-change: transform;
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
       }
-      .shot {
-        position: absolute;
-        inset: 0;
-        opacity: 0;
-        transform: scale(1.12);
-        transition: opacity 0.9s ease,
-          transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
-      .shot.on {
-        opacity: 1;
-        transform: none;
-      }
-      .shot img {
+      .frame img {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -284,32 +274,28 @@
         font-size: 0.9rem;
         background: radial-gradient(circle at 30% 20%, #2c2c30, #161618);
       }
-      .step {
-        min-height: 85vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+      .txt {
         opacity: 0.2;
         transform: translateY(60px);
         filter: blur(8px);
         transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
           filter 0.8s;
       }
-      .step.on {
+      .step.on .txt {
         opacity: 1;
         transform: none;
         filter: none;
       }
-      .step .when {
+      .txt .when {
         font-weight: 600;
         margin-bottom: 0.8rem;
         font-size: 1rem;
       }
-      .step h3 {
+      .txt h3 {
         font-size: clamp(2.2rem, 4.5vw, 3.6rem);
         margin-bottom: 1rem;
       }
-      .step p {
+      .txt p {
         color: #c7c7cc;
         font-size: 1.2rem;
         max-width: 34ch;
@@ -465,19 +451,16 @@
         color: #d2d2d7;
       }
       @media (max-width: 800px) {
-        .wrap {
+        .step {
           grid-template-columns: 1fr;
+          min-height: 0;
+          gap: 1.6rem;
         }
-        .stage {
-          top: 64px;
-          height: 34vh;
-          z-index: 5;
+        .steps {
+          gap: 10vh;
         }
         .frame {
           border-radius: 20px;
-        }
-        .step {
-          min-height: 65vh;
         }
         .pick {
           gap: 1.5rem;
@@ -506,7 +489,7 @@
           transition: none !important;
         }
         .stmt .w,
-        .step,
+        .txt,
         .q,
         .thanks {
           opacity: 1 !important;
@@ -615,55 +598,51 @@
     </main>
 
     <script>
-      /* ===== IMAGENS: salve na pasta img com estes nomes (jpg, png, jpeg ou webp) ===== */
-const IMG = {
-  proj: "img/video"
-  aero: "img/aerodesign",
-  orbi: "img/foguete",
-  gse: "img/teonaer",
-  robo: "img/robo",
-  maxon: "img/maxon",
-};
-const EX_JPG = ["jpg", "png", "jpeg", "webp"];
-      
-// Grupo WebP: só estas chaves procuram .webp
-const WEBP = {
-  
-};<script>
-      /* ===== IMAGENS: salve na pasta img com estes nomes (jpg, png, jpeg ou webp) ===== */
-      const IMG = {
-        proj: "img/video",
+      /* =====================================================================
+         IMAGENS: DUAS PASTAS SEPARADAS NO REPOSITÓRIO
+
+         webp/  -> só arquivos .webp (a animação/vídeo da simulação do TCC)
+         img/   -> só imagens normais (jpg, png, jpeg)
+
+         O nome do arquivo precisa ser IGUAL ao do GitHub (maiúsculas contam).
+         ===================================================================== */
+
+      /* Grupo WebP: caminho COMPLETO com extensão. Não tenta nenhuma outra. */
+      const IMG_WEBP = {
+        proj: "webp/video.webp",
+      };
+
+      /* Grupo JPG: sem extensão; o código tenta cada extensão da lista, em ordem. */
+      const IMG_JPG = {
         aero: "img/aerodesign",
         orbi: "img/foguete",
         gse: "img/teonaer",
         robo: "img/robo",
         maxon: "img/maxon",
       };
-      const EX = ["webp", "jpg", "png", "jpeg"];
+      const EX_JPG = ["jpg", "png", "jpeg", "webp"];
 
-function nx(im) {
-  const i = +(im.dataset.i || 0) + 1;
-  if (i >= EX.length) {
-    im.remove();
-    return;
-  }
-  im.dataset.i = i;
-  const src = im.dataset.b + "." + EX[i];
+      /* Caminho da primeira tentativa de cada imagem */
+      function srcOf(k) {
+        return IMG_WEBP[k] || IMG_JPG[k] + "." + EX_JPG[0];
+      }
 
-  if (EX[i] === "webm") {
-    const vid = document.createElement("video");
-    vid.src = src;
-    vid.className = im.className; // mantém o estilo CSS da imagem
-    vid.autoplay = true;
-    vid.loop = true;
-    vid.muted = true;
-    vid.playsInline = true;
-    vid.onerror = () => vid.remove();
-    im.replaceWith(vid);
-  } else {
-    im.src = src;
-  }
-}
+      /* Chamada quando uma imagem falha ao carregar.
+         Imagens do grupo WebP (data-fixed) não tentam outras extensões. */
+      function nx(im) {
+        if (im.dataset.fixed) {
+          im.remove();
+          return;
+        }
+        const i = +(im.dataset.i || 0) + 1;
+        if (i >= EX_JPG.length) {
+          im.remove();
+          return;
+        }
+        im.dataset.i = i;
+        im.src = im.dataset.b + "." + EX_JPG[i];
+      }
+
       const U = {
         role: {
           pt: "Engenheiro Aeronáutico e projetista",
@@ -753,7 +732,7 @@ function nx(im) {
             {
               i: "maxon",
               w: { pt: "Robótica", en: "Robotics" },
-              h: { pt: "Motores Maxon", en: "Maxon motorS" },
+              h: { pt: "Motores Maxon", en: "Maxon motors" },
               p: {
                 pt: "Nos projetos de robótica, trabalho com os pequenos motores da Maxon. É trabalho de projeto real, com requisitos reais, exatamente onde eu queria estar.",
                 en: "In robotics projects, I work with small Maxon motors. It is real design work with real requirements, exactly where I wanted to be.",
@@ -867,15 +846,28 @@ function nx(im) {
         `<section class="stmt"><div class="sticky"><p>${words(
           s[lang]
         )}</p></div></section>`;
-      const shot = (k) =>
-        `<div class="shot" data-k="${k}"><div class="ph">${IMG[k]}</div><img data-b="${IMG[k]}" src="${IMG[k]}.jpg" alt="" onerror="nx(this)"></div>`;
+
+      /* Monta a imagem de cada passo. WebP usa caminho fixo (data-fixed);
+         as outras usam a lista de extensões via nx(). */
+      const shot = (k) => {
+        const fixed = IMG_WEBP[k] ? ' data-fixed="1"' : "";
+        const base = IMG_WEBP[k] ? "" : ` data-b="${IMG_JPG[k]}"`;
+        return `<div class="frame"><div class="ph">${srcOf(
+          k
+        )}</div><img${base}${fixed} src="${srcOf(
+          k
+        )}" alt="" onerror="nx(this)"></div>`;
+      };
 
       let stmts = [],
         stages = [],
         bigs = [],
         hero,
         hname,
-        docH;
+        docH,
+        io = null,
+        io2 = null;
+
       function render() {
         let h = "";
         CH.forEach((c) => {
@@ -883,16 +875,18 @@ function nx(im) {
             stmt(c.s) +
             `<section class="chap"><h2 class="big g">${
               c.t[lang]
-            }</h2><div class="wrap"><div class="stage"><div class="frame">${c.steps
-              .map((s) => shot(s.i))
-              .join("")}</div></div><div>` +
+            }</h2><div class="steps">` +
             c.steps
               .map(
                 (s) =>
-                  `<article class="step" data-k="${s.i}"><div class="when g">${s.w[lang]}</div><h3>${s.h[lang]}</h3><p>${s.p[lang]}</p></article>`
+                  `<article class="step">${shot(
+                    s.i
+                  )}<div class="txt"><div class="when g">${
+                    s.w[lang]
+                  }</div><h3>${s.h[lang]}</h3><p>${s.p[lang]}</p></div></article>`
               )
               .join("") +
-            `</div></div></section>`;
+            `</div></section>`;
         });
         h +=
           stmt(Q.s) +
@@ -918,6 +912,7 @@ function nx(im) {
           b.classList.toggle("on", b.dataset.l === lang)
         );
         document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+
         stmts = $$(".stmt").map((s) => ({
           el: s,
           w: [...s.querySelectorAll(".w")],
@@ -930,6 +925,7 @@ function nx(im) {
         watch();
         tick();
       }
+
       function count(el) {
         const n = +el.dataset.n,
           t0 = performance.now();
@@ -939,32 +935,25 @@ function nx(im) {
           if (p < 1) requestAnimationFrame(f);
         })(t0);
       }
+
       function watch() {
-        const io = new IntersectionObserver(
+        /* desliga os observadores antigos ao trocar de idioma */
+        if (io) io.disconnect();
+        if (io2) io2.disconnect();
+
+        io = new IntersectionObserver(
           (es) =>
             es.forEach((e) => {
-              const el = e.target;
-              if (el.classList.contains("step")) {
-                if (!e.isIntersecting) return;
-                const w = el.closest(".wrap");
-                w.querySelectorAll(".step").forEach((s) =>
-                  s.classList.toggle("on", s === el)
-                );
-                w.querySelectorAll(".shot").forEach((f) =>
-                  f.classList.toggle("on", f.dataset.k === el.dataset.k)
-                );
-              } else if (e.isIntersecting) {
-                el.classList.add("on");
-                if (el.dataset.n) {
-                  count(el);
-                  io.unobserve(el);
-                }
+              if (e.isIntersecting) {
+                e.target.classList.add("on");
+                io.unobserve(e.target);
               }
             }),
-          { rootMargin: "-40% 0px -40% 0px" }
+          { rootMargin: "0px 0px -20% 0px", threshold: 0.15 }
         );
         $$(".step").forEach((s) => io.observe(s));
-        const io2 = new IntersectionObserver(
+
+        io2 = new IntersectionObserver(
           (es) =>
             es.forEach((e) => {
               if (e.isIntersecting) {
@@ -977,6 +966,7 @@ function nx(im) {
         );
         $$(".q,.thanks,[data-n]").forEach((s) => io2.observe(s));
       }
+
       function setLang(l) {
         lang = l;
         render();
@@ -987,17 +977,20 @@ function nx(im) {
       document.body.style.overflow = "hidden";
 
       function tick() {
+        if (!hero) return;
         const vh = innerHeight,
           m = docH - vh,
           p = m > 0 ? scrollY / m : 0;
         $("#bar").style.width = p * 100 + "%";
         document.documentElement.style.setProperty("--h", 210 + p * 220);
+
         /* hero encolhe e some */
         const hp = clamp(scrollY / (hero.offsetHeight - vh));
         hname.style.transform = `scale(${1 - hp * 0.5}) translateY(${
           -hp * 10
         }vh)`;
         hname.style.opacity = 1 - hp * 1.15;
+
         /* frases acendem palavra por palavra */
         stmts.forEach((s) => {
           const r = s.el.getBoundingClientRect(),
@@ -1008,6 +1001,7 @@ function nx(im) {
             (w, i) => (w.style.opacity = 0.18 + 0.82 * clamp(lit - i))
           );
         });
+
         /* moldura das fotos cresce ao entrar */
         stages.forEach((f) => {
           const r = f.parentElement.getBoundingClientRect(),
@@ -1017,13 +1011,16 @@ function nx(im) {
           }vh)`;
           f.style.borderRadius = 30 + (1 - k) * 30 + "px";
         });
+
         /* banner final entra crescendo */
-        const br = $("#banner").getBoundingClientRect(),
+        const bn = $("#banner"),
+          br = bn.getBoundingClientRect(),
           bk = clamp((vh - br.top) / (vh * 0.7));
-        $("#banner").style.transform = `scale(${0.86 + 0.14 * bk}) translateY(${
+        bn.style.transform = `scale(${0.86 + 0.14 * bk}) translateY(${
           (1 - bk) * 8
         }vh)`;
-        $("#banner").style.opacity = 0.3 + 0.7 * bk;
+        bn.style.opacity = 0.3 + 0.7 * bk;
+
         /* títulos grandes */
         bigs.forEach((b) => {
           const r = b.getBoundingClientRect(),
@@ -1034,6 +1031,7 @@ function nx(im) {
           })`;
         });
       }
+
       let raf;
       addEventListener(
         "scroll",
@@ -1051,6 +1049,7 @@ function nx(im) {
         docH = document.documentElement.scrollHeight;
         tick();
       });
+
       /* leve inclinação 3D nos cards */
       document.addEventListener("pointermove", (e) => {
         const q = e.target.closest && e.target.closest(".q");
@@ -1065,6 +1064,7 @@ function nx(im) {
           -y * 8
         }deg) translateY(-4px)`;
       });
+
       render();
     </script>
   </body>
